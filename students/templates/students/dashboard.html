@@ -1,0 +1,76 @@
+{% extends 'students/base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">
+    Dashboard
+</h2>
+
+<div class="row g-4">
+
+    <div class="col-md-4">
+        <div class="card shadow border-0 text-center">
+            <div class="card-body">
+                <h5>Total Students</h5>
+                <h1 class="text-primary">
+                    {{ total_students }}
+                </h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow border-0 text-center">
+            <div class="card-body">
+                <h5>MCA Students</h5>
+                <h1 class="text-success">
+                    {{ mca_students }}
+                </h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow border-0 text-center">
+            <div class="card-body">
+                <h5>BCA Students</h5>
+                <h1 class="text-danger">
+                    {{ bca_students }}
+                </h1>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="card shadow border-0 mt-4">
+
+    <div class="card-header">
+        Recent Students
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-hover">
+
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Course</th>
+            </tr>
+
+            {% for student in recent_students %}
+            <tr>
+                <td>{{ student.name }}</td>
+                <td>{{ student.email }}</td>
+                <td>{{ student.course }}</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
